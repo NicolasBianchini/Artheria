@@ -97,6 +97,7 @@ class InputManager:
             self.camera = cv2.VideoCapture(self.cam_id)
             if not self.camera.isOpened():
                 print(f"Não foi possível abrir a câmera {self.cam_id}")
+                self.camera_running = False # Define como False para encerrar a thread da câmera
                 return
                 
             while self.camera_running:

@@ -3,6 +3,7 @@ from scenes.login_scene import LoginScene
 from scenes.calibration_scene import CalibrationScene
 from scenes.world_map_scene import WorldMapScene
 from scenes.boat_scene import BoatScene
+from scenes.video_car_scene import VideoCarScene
 from scenes.test_scene import TestScene
 
 class SceneManager:
@@ -19,6 +20,7 @@ class SceneManager:
         self.scenes['CalibrationScene'] = CalibrationScene(self)
         self.scenes['WorldMapScene'] = WorldMapScene(self)
         self.scenes['BoatScene'] = BoatScene(self)
+        self.scenes['VideoCarScene'] = VideoCarScene(self)
         self.scenes['TestScene'] = TestScene(self)
         
         self.current_scene_name = 'LoginScene'
@@ -45,6 +47,8 @@ class SceneManager:
                 self.scenes[scene_name] = WorldMapScene(self)
             elif scene_name == 'BoatScene':
                 self.scenes[scene_name] = BoatScene(self)
+            elif scene_name == 'VideoCarScene':
+                self.scenes[scene_name] = VideoCarScene(self)
             elif scene_name == 'TestScene':
                 self.scenes[scene_name] = TestScene(self)
             self.current_scene = self.scenes[scene_name]
