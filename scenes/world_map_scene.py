@@ -10,6 +10,11 @@ class WorldMapScene(BaseScene):
         self.font = pygame.font.Font(settings.FONT_PATH, settings.DEFAULT_FONT_SIZE)
         self.small_font = pygame.font.Font(settings.FONT_PATH, 20)
         
+        # Se não há perfil, cria um padrão
+        if not self.profile:
+            self.scene_manager.profile_manager.create_profile("Guardião")
+            self.profile = self.scene_manager.profile_manager.get_current_profile()
+        
         try:
             self.background = pygame.image.load('assets/images/world_map.png').convert()
             self.background = pygame.transform.scale(self.background, (settings.SCREEN_WIDTH, settings.SCREEN_HEIGHT))
@@ -19,6 +24,7 @@ class WorldMapScene(BaseScene):
 
         self.locations = {
             "Travessia dos Ventos": {'pos': (300, 300), 'scene': 'BoatScene'},
+            "Jogo do Balão Mágico": {'pos': (600, 200), 'scene': 'BalloonScene'},
             "Jardim Sussurrante": {'pos': (800, 450), 'scene': None}, # Em Breve
         }
 
@@ -43,6 +49,10 @@ class WorldMapScene(BaseScene):
         screen.blit(self.background, (0, 0))
         title_surf = self.font.render(f"Bem-vindo, Guardião {self.profile.name}!", True, settings.BLACK)
         screen.blit(title_surf, (20, 20))
+        
+        # Mensagem do sopro mágico
+        magic_text = self.small_font.render("🌟 Seu Sopro Mágico está ativo! Use-o para controlar os elementos.", True, settings.BLACK)
+        screen.blit(magic_text, (20, 70))
         
         # Desenha os locais do mapa
         for name, data in self.locations.items():

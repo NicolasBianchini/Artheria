@@ -2,10 +2,10 @@
 # Configurações globais do jogo
 
 # Tela
-SCREEN_WIDTH = 1280
-SCREEN_HEIGHT = 720
+SCREEN_WIDTH = 1920 
+SCREEN_HEIGHT = 1080
 FPS = 60
-TITLE = "Aetheria: Guardiões do Sopro e do Gesto"
+TITLE = "Aetheria: Jogo do Balão Mágico"
 
 # Cores (Padrão RGB)
 WHITE = (255, 255, 255)

@@ -3,7 +3,8 @@ from scenes.login_scene import LoginScene
 from scenes.calibration_scene import CalibrationScene
 from scenes.world_map_scene import WorldMapScene
 from scenes.boat_scene import BoatScene
-from scenes.video_car_scene import VideoCarScene
+# Removido: video_car_scene (substituído por interface web)
+from scenes.balloon_scene import BalloonScene
 from scenes.test_scene import TestScene
 
 class SceneManager:
@@ -20,10 +21,11 @@ class SceneManager:
         self.scenes['CalibrationScene'] = CalibrationScene(self)
         self.scenes['WorldMapScene'] = WorldMapScene(self)
         self.scenes['BoatScene'] = BoatScene(self)
-        self.scenes['VideoCarScene'] = VideoCarScene(self)
+        # Removido: VideoCarScene (substituído por interface web)
+        self.scenes['BalloonScene'] = BalloonScene(self)
         self.scenes['TestScene'] = TestScene(self)
         
-        self.current_scene_name = 'LoginScene'
+        self.current_scene_name = 'WorldMapScene'
         self.current_scene = self.scenes[self.current_scene_name]
         self.running = True
         self.initializing = False
@@ -47,8 +49,9 @@ class SceneManager:
                 self.scenes[scene_name] = WorldMapScene(self)
             elif scene_name == 'BoatScene':
                 self.scenes[scene_name] = BoatScene(self)
-            elif scene_name == 'VideoCarScene':
-                self.scenes[scene_name] = VideoCarScene(self)
+            # Removido: VideoCarScene (substituído por interface web)
+            elif scene_name == 'BalloonScene':
+                self.scenes[scene_name] = BalloonScene(self)
             elif scene_name == 'TestScene':
                 self.scenes[scene_name] = TestScene(self)
             self.current_scene = self.scenes[scene_name]

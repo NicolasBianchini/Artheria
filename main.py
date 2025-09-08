@@ -21,6 +21,9 @@ class Game:
     def run(self):
         self.input_manager.start()
         
+        # Calibração automática do sopro mágico
+        self._auto_calibrate_magic_breath()
+        
         while self.scene_manager.running:
             events = pygame.event.get()
             for event in events:
@@ -37,6 +40,29 @@ class Game:
             self.clock.tick(settings.FPS)
             
         self.quit()
+    
+    def _auto_calibrate_magic_breath(self):
+        """Calibração automática do sopro mágico"""
+        import time
+        
+        # Cria um perfil padrão se não existir
+        if not self.profile_manager.current_profile:
+            self.profile_manager.create_profile("Guardião")
+        
+        print("🌟 Iniciando calibração do Sopro Mágico...")
+        print("💨 Assopre algumas vezes para calibrar seu poder mágico...")
+        
+        # Aguarda um pouco para o usuário se preparar
+        time.sleep(1)
+        
+        # Executa a calibração automática
+        if self.profile_manager.auto_calibrate_magic_breath(self.input_manager):
+            print("✨ Sopro Mágico ativado! Você está pronto para a aventura!")
+        else:
+            print("🌟 Sopro Mágico padrão ativado! Você pode calibrar durante o jogo.")
+        
+        # Salva o perfil
+        self.profile_manager.current_profile.save()
 
     def quit(self):
         print("Encerrando Aetheria...")

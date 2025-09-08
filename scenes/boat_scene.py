@@ -11,8 +11,8 @@ class BoatScene(BaseScene):
         self.input_manager = self.scene_manager.input_manager
         self.profile = self.scene_manager.profile_manager.get_current_profile()
         
-        if not self.profile or not self.profile.is_calibrated:
-            self.scene_manager.go_to_scene('LoginScene')
+        if not self.profile:
+            self.scene_manager.go_to_scene('WorldMapScene')
             return
 
         self.max_calibrated_breath = self.profile.calibration_data.get('max_breath_rms', 1.0)

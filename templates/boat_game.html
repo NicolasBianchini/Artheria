@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travessia dos Ventos - Aetheria</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/boat_game.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Fredoka:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header do Jogo -->
+        <header class="game-header">
+            <h1>🚢 Travessia dos Ventos 🚢</h1>
+            <div class="game-controls">
+                <button id="calibrateBtn" class="control-btn">⚙️ Calibrar</button>
+                <button id="backBtn" class="control-btn">🏠 Voltar</button>
+            </div>
+        </header>
+
+        <!-- Área do Jogo -->
+        <div class="game-area">
+            <!-- Oceano -->
+            <div class="ocean">
+                <!-- Ondas -->
+                <div class="waves">
+                    <div class="wave wave-1"></div>
+                    <div class="wave wave-2"></div>
+                    <div class="wave wave-3"></div>
+                </div>
+                
+                <!-- Barco -->
+                <div class="boat" id="boat">
+                    <div class="boat-body"></div>
+                    <div class="boat-sail" id="sail">
+                        <div class="sail-fabric"></div>
+                        <div class="sail-mast"></div>
+                    </div>
+                    <div class="boat-wake" id="wake"></div>
+                </div>
+
+                <!-- Partículas de água -->
+                <div class="water-particles" id="waterParticles"></div>
+            </div>
+
+            <!-- Céu -->
+            <div class="sky">
+                <!-- Nuvens -->
+                <div class="clouds">
+                    <div class="cloud cloud-1"></div>
+                    <div class="cloud cloud-2"></div>
+                    <div class="cloud cloud-3"></div>
+                    <div class="cloud cloud-4"></div>
+                </div>
+                
+                <!-- Sol -->
+                <div class="sun"></div>
+                
+                <!-- Pássaros -->
+                <div class="birds">
+                    <div class="bird bird-1">🐦</div>
+                    <div class="bird bird-2">🐦</div>
+                    <div class="bird bird-3">🐦</div>
+                </div>
+            </div>
+
+            <!-- Ilhas no horizonte -->
+            <div class="islands">
+                <div class="island island-1"></div>
+                <div class="island island-2"></div>
+                <div class="island island-3"></div>
+            </div>
+        </div>
+
+        <!-- Interface do Jogo -->
+        <div class="game-ui">
+            <div class="ui-panel">
+                <div class="breath-meter">
+                    <h3>💨 Intensidade do Sopro</h3>
+                    <div class="meter-container">
+                        <div class="meter-bar">
+                            <div class="meter-fill" id="breathMeter"></div>
+                        </div>
+                        <span class="meter-value" id="breathValue">0%</span>
+                    </div>
+                </div>
+
+                <div class="speed-meter">
+                    <h3>⚡ Velocidade do Barco</h3>
+                    <div class="meter-container">
+                        <div class="meter-bar">
+                            <div class="meter-fill" id="speedMeter"></div>
+                        </div>
+                        <span class="meter-value" id="speedValue">0 km/h</span>
+                    </div>
+                </div>
+
+                <div class="score-panel">
+                    <div class="score-item">
+                        <span class="score-label">Distância:</span>
+                        <span class="score-value" id="distance">0 m</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Pontuação:</span>
+                        <span class="score-value" id="score">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instructions-panel">
+                <h3>🎮 Instruções</h3>
+                <ul>
+                    <li>💨 <strong>Assopre no microfone</strong> para controlar o vento</li>
+                    <li>🌊 <strong>Mais sopro = mais velocidade</strong></li>
+                    <li>🏝️ <strong>Navegue até as ilhas</strong> para ganhar pontos</li>
+                    <li>⚙️ <strong>Calibre o microfone</strong> se necessário</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Efeitos de Partículas -->
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/boat_game.js') }}"></script>
+</body>
+</html>

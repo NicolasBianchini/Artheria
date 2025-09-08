@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo do Balão Mágico - Aetheria</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/balloon_game.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Fredoka:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header do Jogo -->
+        <header class="game-header">
+            <h1>🎈 Jogo do Balão Mágico 🎈</h1>
+            <div class="game-controls">
+                <button id="calibrateBtn" class="control-btn">⚙️ Calibrar</button>
+                <button id="resetBtn" class="control-btn">🔄 Reset</button>
+                <button id="backBtn" class="control-btn">🏠 Voltar</button>
+            </div>
+        </header>
+
+        <!-- Área do Jogo -->
+        <div class="game-area">
+            <!-- Fundo com Gradiente -->
+            <div class="background">
+                <!-- Partículas de Fundo -->
+                <div class="background-particles">
+                    <div class="particle particle-1"></div>
+                    <div class="particle particle-2"></div>
+                    <div class="particle particle-3"></div>
+                    <div class="particle particle-4"></div>
+                    <div class="particle particle-5"></div>
+                    <div class="particle particle-6"></div>
+                </div>
+            </div>
+
+            <!-- Balão Principal -->
+            <div class="balloon-container" id="balloonContainer">
+                <div class="balloon" id="balloon">
+                    <!-- Corpo do Balão -->
+                    <div class="balloon-body">
+                        <!-- Reflexo Principal -->
+                        <div class="balloon-reflection main-reflection"></div>
+                        <!-- Reflexo Secundário -->
+                        <div class="balloon-reflection secondary-reflection"></div>
+                        <!-- Brilho Interno -->
+                        <div class="balloon-glow"></div>
+                    </div>
+                    
+                    <!-- Boca do Balão -->
+                    <div class="balloon-mouth">
+                        <div class="mouth-inner"></div>
+                        <div class="mouth-fold"></div>
+                    </div>
+                </div>
+
+                <!-- Corda do Balão -->
+                <div class="balloon-rope" id="balloonRope">
+                    <div class="rope-segment"></div>
+                    <div class="rope-segment"></div>
+                    <div class="rope-segment"></div>
+                    <div class="rope-segment"></div>
+                    <div class="rope-segment"></div>
+                </div>
+
+                <!-- Nó da Corda -->
+                <div class="rope-knot"></div>
+            </div>
+
+            <!-- Efeitos de Partículas -->
+            <div class="effects-container" id="effectsContainer"></div>
+
+            <!-- Sombra do Balão -->
+            <div class="balloon-shadow" id="balloonShadow"></div>
+        </div>
+
+        <!-- Interface do Jogo -->
+        <div class="game-ui">
+            <div class="ui-panel">
+                <div class="breath-meter">
+                    <h3>💨 Intensidade do Sopro</h3>
+                    <div class="meter-container">
+                        <div class="meter-bar">
+                            <div class="meter-fill" id="breathMeter"></div>
+                        </div>
+                        <span class="meter-value" id="breathValue">0%</span>
+                    </div>
+                </div>
+
+                <div class="balloon-size">
+                    <h3>📏 Tamanho do Balão</h3>
+                    <div class="meter-container">
+                        <div class="meter-bar">
+                            <div class="meter-fill" id="sizeMeter"></div>
+                        </div>
+                        <span class="meter-value" id="sizeValue">30px</span>
+                    </div>
+                </div>
+
+                <div class="level-progress">
+                    <h3>🎯 Progresso do Nível</h3>
+                    <div class="meter-container">
+                        <div class="meter-bar">
+                            <div class="meter-fill" id="levelMeter"></div>
+                        </div>
+                        <span class="meter-value" id="levelValue">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="score-panel">
+                <div class="score-item">
+                    <span class="score-label">Nível:</span>
+                    <span class="score-value" id="level">1</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">Pontuação:</span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">Combo:</span>
+                    <span class="score-value" id="combo">0x</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">Perfeitos:</span>
+                    <span class="score-value" id="perfect">0</span>
+                </div>
+            </div>
+
+            <div class="instructions-panel">
+                <h3>🎮 Instruções</h3>
+                <ul>
+                    <li>💨 <strong>Assopre no microfone</strong> para encher o balão</li>
+                    <li>🎯 <strong>Complete o tamanho alvo</strong> para passar de nível</li>
+                    <li>🏆 <strong>Mantenha o combo</strong> para ganhar mais pontos</li>
+                    <li>⚙️ <strong>Calibre o microfone</strong> se necessário</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Mensagens de Feedback -->
+        <div class="feedback-container" id="feedbackContainer"></div>
+
+        <!-- Modal de Calibração -->
+        <div class="calibration-modal" id="calibrationModal">
+            <div class="modal-content">
+                <h2>⚙️ Calibração do Microfone</h2>
+                <p>Assopre algumas vezes no microfone para calibrar a sensibilidade.</p>
+                <div class="calibration-meter">
+                    <div class="meter-bar">
+                        <div class="meter-fill" id="calibrationMeter"></div>
+                    </div>
+                    <span class="calibration-text" id="calibrationText">Aguardando sopro...</span>
+                </div>
+                <div class="calibration-samples">
+                    <span>Amostras coletadas: </span>
+                    <span id="sampleCount">0</span>/50
+                </div>
+                <button id="finishCalibration" class="control-btn" disabled>Finalizar Calibração</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/balloon_game.js') }}"></script>
+</body>
+</html>

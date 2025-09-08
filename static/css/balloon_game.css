@@ -1,0 +1,641 @@
+/* balloon_game.css - Jogo do Balão com CSS Bonito */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Fredoka', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    height: 100vh;
+    overflow: hidden;
+    color: #333;
+}
+
+.game-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Header do Jogo */
+.game-header {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    z-index: 100;
+}
+
+.game-header h1 {
+    font-family: 'Fredoka One', cursive;
+    color: white;
+    font-size: 1.8rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.game-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.control-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.control-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Área do Jogo */
+.game-area {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Fundo */
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    z-index: 1;
+}
+
+/* Partículas de Fundo */
+.background-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: particleFloat 8s ease-in-out infinite;
+}
+
+.particle-1 {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 10s;
+}
+
+.particle-2 {
+    top: 30%;
+    left: 80%;
+    animation-delay: -2s;
+    animation-duration: 12s;
+}
+
+.particle-3 {
+    top: 60%;
+    left: 20%;
+    animation-delay: -4s;
+    animation-duration: 9s;
+}
+
+.particle-4 {
+    top: 70%;
+    left: 70%;
+    animation-delay: -6s;
+    animation-duration: 11s;
+}
+
+.particle-5 {
+    top: 40%;
+    left: 50%;
+    animation-delay: -8s;
+    animation-duration: 13s;
+}
+
+.particle-6 {
+    top: 80%;
+    left: 40%;
+    animation-delay: -10s;
+    animation-duration: 7s;
+}
+
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px) scale(1);
+        opacity: 0.6;
+    }
+    25% {
+        transform: translateY(-20px) translateX(10px) scale(1.1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateY(-10px) translateX(-5px) scale(0.9);
+        opacity: 0.4;
+    }
+    75% {
+        transform: translateY(-30px) translateX(15px) scale(1.2);
+        opacity: 0.7;
+    }
+}
+
+/* Container do Balão */
+.balloon-container {
+    position: relative;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+/* Balão Principal */
+.balloon {
+    position: relative;
+    width: 200px;
+    height: 250px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: balloonFloat 3s ease-in-out infinite;
+}
+
+@keyframes balloonFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(1deg);
+    }
+}
+
+/* Corpo do Balão */
+.balloon-body {
+    width: 100%;
+    height: 80%;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 50%, #dc3545 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: relative;
+    box-shadow: 
+        0 10px 30px rgba(255, 107, 107, 0.3),
+        inset 0 5px 15px rgba(255, 255, 255, 0.2),
+        inset 0 -5px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Reflexos do Balão */
+.balloon-reflection {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.main-reflection {
+    width: 60px;
+    height: 60px;
+    top: 20%;
+    right: 25%;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.secondary-reflection {
+    width: 25px;
+    height: 25px;
+    top: 15%;
+    right: 15%;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* Brilho Interno */
+.balloon-glow {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    right: 10%;
+    bottom: 10%;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* Boca do Balão */
+.balloon-mouth {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 40px;
+    z-index: 3;
+}
+
+.mouth-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #e0e0e0 0%, #c0c0c0 100%);
+    border-radius: 50% 50% 0 0;
+    position: relative;
+    box-shadow: 
+        0 5px 15px rgba(0, 0, 0, 0.2),
+        inset 0 2px 5px rgba(255, 255, 255, 0.3);
+}
+
+.mouth-fold {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    right: 10px;
+    height: 2px;
+    background: #a0a0a0;
+    border-radius: 1px;
+}
+
+/* Corda do Balão */
+.balloon-rope {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100px;
+    z-index: 5;
+}
+
+.rope-segment {
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(180deg, #8B4513 0%, #654321 100%);
+    margin-bottom: 2px;
+    border-radius: 2px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3);
+    animation: ropeSway 2s ease-in-out infinite;
+}
+
+.rope-segment:nth-child(1) { animation-delay: 0s; }
+.rope-segment:nth-child(2) { animation-delay: 0.1s; }
+.rope-segment:nth-child(3) { animation-delay: 0.2s; }
+.rope-segment:nth-child(4) { animation-delay: 0.3s; }
+.rope-segment:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes ropeSway {
+    0%, 100% { transform: translateX(0px); }
+    50% { transform: translateX(3px); }
+}
+
+/* Nó da Corda */
+.rope-knot {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, #A0522D 0%, #8B4513 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 3px 8px rgba(0, 0, 0, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2);
+    z-index: 6;
+}
+
+/* Sombra do Balão */
+.balloon-shadow {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 30px;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+/* Efeitos de Partículas */
+.effects-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 8;
+}
+
+.effect-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: effectFloat 2s ease-out forwards;
+}
+
+@keyframes effectFloat {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-80px) scale(0.5);
+    }
+}
+
+/* Interface do Jogo */
+.game-ui {
+    position: absolute;
+    top: 80px;
+    right: 20px;
+    width: 300px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ui-panel {
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.breath-meter, .balloon-size, .level-progress {
+    margin-bottom: 20px;
+}
+
+.breath-meter h3, .balloon-size h3, .level-progress h3 {
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.meter-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.meter-bar {
+    flex: 1;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b6b, #ff8e8e, #ffb3b3);
+    border-radius: 10px;
+    width: 0%;
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+.meter-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.meter-value {
+    color: white;
+    font-weight: 600;
+    min-width: 60px;
+    text-align: right;
+}
+
+.score-panel {
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.score-item {
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.score-item:last-child {
+    margin-bottom: 0;
+}
+
+.score-label {
+    font-weight: 500;
+}
+
+.score-value {
+    font-weight: 600;
+    color: #ff6b6b;
+}
+
+.instructions-panel {
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.instructions-panel h3 {
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.instructions-panel ul {
+    list-style: none;
+}
+
+.instructions-panel li {
+    color: white;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    padding-left: 10px;
+    position: relative;
+}
+
+.instructions-panel li::before {
+    content: '•';
+    color: #ff6b6b;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+/* Mensagens de Feedback */
+.feedback-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 200;
+    pointer-events: none;
+}
+
+.feedback-message {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1.2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    animation: feedbackFloat 2s ease-out forwards;
+    white-space: nowrap;
+}
+
+@keyframes feedbackFloat {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.8);
+    }
+}
+
+/* Modal de Calibração */
+.calibration-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.calibration-modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h2 {
+    font-family: 'Fredoka One', cursive;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.modal-content p {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.calibration-meter {
+    margin: 30px 0;
+}
+
+.calibration-text {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+    color: #ff6b6b;
+}
+
+.calibration-samples {
+    margin: 20px 0;
+    color: #666;
+    font-size: 1rem;
+}
+
+/* Animações do Balão */
+.balloon.blowing {
+    animation: balloonBlow 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes balloonBlow {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+.balloon.growing {
+    animation: balloonGrow 0.3s ease-out;
+}
+
+@keyframes balloonGrow {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .game-ui {
+        width: 250px;
+        right: 10px;
+    }
+    
+    .balloon {
+        width: 150px;
+        height: 200px;
+    }
+    
+    .game-header h1 {
+        font-size: 1.4rem;
+    }
+    
+    .modal-content {
+        padding: 30px 20px;
+    }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheria: Jogos Mágicos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Fredoka:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <meta name="theme-color" content="#764ba2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Aetheria">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🌟 Aetheria: Jogos Mágicos 🌟</h1>
+            <p class="subtitle">Use seu sopro mágico para controlar os elementos!</p>
+        </header>
+
+        <main class="main-content">
+            <div class="games-grid">
+                <!-- Jogo do Barco -->
+                <div class="game-card boat-card">
+                    <div class="game-icon">🚢</div>
+                    <h2 class="game-title">Travessia dos Ventos</h2>
+                    <p class="game-description">Navegue pelo oceano usando seu sopro mágico para controlar o vento e as
+                        ondas.</p>
+                    <a href="/boat-game" class="play-button">Jogar</a>
+                </div>
+
+                <!-- Jogo do Balão -->
+                <div class="game-card balloon-card">
+                    <div class="game-icon">🎈</div>
+                    <h2 class="game-title">Jogo do Balão Mágico</h2>
+                    <p class="game-description">Encha o balão vermelho com seu sopro e complete os desafios de tamanho.
+                    </p>
+                    <a href="/balloon-game" class="play-button">Jogar</a>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>🎮 Como Jogar</h3>
+                <ul>
+                    <li>💨 <strong>Assopre no microfone</strong> para controlar os elementos</li>
+                    <li>🎯 <strong>Complete os objetivos</strong> de cada jogo</li>
+                    <li>🏆 <strong>Desbloqueie novos níveis</strong> e desafios</li>
+                    <li>⚙️ <strong>Calibre o microfone</strong> se necessário</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>✨ Desenvolvido com magia e tecnologia ✨</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Registra Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/static/sw.js')
+                    .then(registration => {
+                        console.log('SW registrado: ', registration);
+                    })
+                    .catch(registrationError => {
+                        console.log('SW falhou: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>
